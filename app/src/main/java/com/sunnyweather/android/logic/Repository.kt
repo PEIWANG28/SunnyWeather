@@ -1,5 +1,6 @@
 package com.sunnyweather.android.logic
 
+import android.util.Log
 import com.sunnyweather.android.logic.model.Place
 import com.sunnyweather.android.logic.model.Weather
 import com.sunnyweather.android.logic.network.SunnyWeatherNetwork
@@ -8,6 +9,8 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
 
 object Repository {
+
+    private const val TAG = "Repository"
 
     suspend fun searchPlaces(query: String): Result<List<Place>> {
         return try {
@@ -19,6 +22,7 @@ object Repository {
                 Result.failure(RuntimeException("response status is ${response.status}"))
             }
         } catch (e: Exception) {
+            Log.e(TAG, "searchPlaces failed", e)
             Result.failure(e)
         }
     }
@@ -50,6 +54,7 @@ object Repository {
                 }
             }
         } catch (e: Exception) {
+            Log.e(TAG, "refreshWeather failed for ($lng, $lat)", e)
             Result.failure(e)
         }
     }

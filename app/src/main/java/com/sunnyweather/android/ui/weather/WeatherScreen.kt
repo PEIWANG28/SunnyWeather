@@ -135,11 +135,21 @@ fun WeatherScreen(
                                 }
                             }
                         }.onFailure {
-                            Text(
-                                text = stringResource(R.string.weather_error),
+                            Column(
                                 modifier = Modifier.align(Alignment.Center),
-                                color = MaterialTheme.colorScheme.error
-                            )
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.weather_error),
+                                    color = MaterialTheme.colorScheme.error
+                                )
+                                Text(
+                                    text = it.message ?: "",
+                                    modifier = Modifier.padding(top = 8.dp, start = 32.dp, end = 32.dp),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
                     }
                 }
