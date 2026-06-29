@@ -11,8 +11,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.sunnyweather.android.R
+import com.sunnyweather.android.logic.model.LifeDescription
 import com.sunnyweather.android.logic.model.LifeIndex
 
 @Composable
@@ -82,4 +84,17 @@ private fun LifeIndexItem(title: String, desc: String, modifier: Modifier = Modi
             style = MaterialTheme.typography.bodyLarge
         )
     }
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun LifeIndexSectionPreview() {
+    LifeIndexSection(
+        lifeIndex = LifeIndex(
+            coldRisk = listOf(LifeDescription("低")),
+            dressing = listOf(LifeDescription("舒适")),
+            ultraviolet = listOf(LifeDescription("中等")),
+            carWashing = listOf(LifeDescription("适宜"))
+        )
+    )
 }

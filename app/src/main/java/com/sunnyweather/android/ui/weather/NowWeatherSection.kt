@@ -13,9 +13,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sunnyweather.android.R
+import com.sunnyweather.android.logic.model.AirQuality
+import com.sunnyweather.android.logic.model.Aqi
 import com.sunnyweather.android.logic.model.Realtime
 import com.sunnyweather.android.logic.model.getSky
 
@@ -58,4 +61,17 @@ fun NowWeatherSection(realtime: Realtime, placeName: String, modifier: Modifier 
             )
         }
     }
+}
+
+@Preview(showBackground = true, widthDp = 360, heightDp = 240)
+@Composable
+private fun NowWeatherSectionPreview() {
+    NowWeatherSection(
+        realtime = Realtime(
+            temperature = 26.5f,
+            skycon = "CLEAR_DAY",
+            airQuality = AirQuality(Aqi(45f))
+        ),
+        placeName = "北京市"
+    )
 }

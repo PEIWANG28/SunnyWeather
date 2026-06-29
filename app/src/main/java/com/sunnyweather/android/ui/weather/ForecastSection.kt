@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.sunnyweather.android.R
 import com.sunnyweather.android.logic.model.Daily
@@ -26,6 +27,7 @@ import com.sunnyweather.android.logic.model.getSky
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
+
 
 @Composable
 fun ForecastSection(daily: Daily, modifier: Modifier = Modifier) {
@@ -88,4 +90,29 @@ private fun ForecastItem(skycon: Skycon, temperature: Temperature, index: Int) {
             style = MaterialTheme.typography.bodyMedium
         )
     }
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun ForecastSectionPreview() {
+    ForecastSection(
+        daily = Daily(
+            temperature = listOf(
+                Temperature(max = 28f, min = 18f),
+                Temperature(max = 26f, min = 17f),
+                Temperature(max = 25f, min = 16f)
+            ),
+            skycon = listOf(
+                Skycon("CLEAR_DAY"),
+                Skycon("PARTLY_CLOUDY_DAY"),
+                Skycon("LIGHT_RAIN")
+            ),
+            lifeIndex = com.sunnyweather.android.logic.model.LifeIndex(
+                coldRisk = emptyList(),
+                carWashing = emptyList(),
+                ultraviolet = emptyList(),
+                dressing = emptyList()
+            )
+        )
+    )
 }

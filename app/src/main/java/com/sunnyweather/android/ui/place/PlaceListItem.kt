@@ -10,8 +10,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.sunnyweather.android.logic.model.Place
+import com.sunnyweather.android.logic.model.Location
 
 @Composable
 fun PlaceListItem(place: Place, onClick: () -> Unit) {
@@ -36,4 +38,13 @@ fun PlaceListItem(place: Place, onClick: () -> Unit) {
             )
         }
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun PlaceListItemPreview() {
+    PlaceListItem(
+        place = Place("北京市", Location("116.4", "39.9"), "北京市"),
+        onClick = {}
+    )
 }
