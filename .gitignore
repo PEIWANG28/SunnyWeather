@@ -25,3 +25,6 @@ Thumbs.db
 
 # Worktrees
 .worktrees/
+
+# Gradle daemon JVM config (generated)
+gradle/gradle-daemon-jvm.properties
