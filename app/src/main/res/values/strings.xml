@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">SunnyWeather</string>
+    <string name="search_hint">输入地址</string>
+    <string name="forecast">预报</string>
+    <string name="life_index">生活指数</string>
+    <string name="cold_risk">感冒</string>
+    <string name="dressing">穿衣</string>
+    <string name="ultraviolet">紫外线</string>
+    <string name="car_washing">洗车</string>
+    <string name="aqi_label">空气指数</string>
+    <string name="search_error">未能查询到任何地点</string>
+    <string name="weather_error">无法获取天气信息</string>
+</resources>
