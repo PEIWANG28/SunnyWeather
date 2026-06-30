@@ -1,24 +1,18 @@
 package com.sunnyweather.android.logic.network
 
 import com.sunnyweather.android.SunnyWeatherApplication
-import com.sunnyweather.android.logic.model.DailyResponse
-import com.sunnyweather.android.logic.model.RealtimeResponse
+import com.sunnyweather.android.logic.model.WeatherResponse
 import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface WeatherService {
 
-    @GET("v2.6/${SunnyWeatherApplication.TOKEN}/{lng},{lat}/realtime")
-    suspend fun getRealtimeWeather(
-        @Path("lng") lng: String,
-        @Path("lat") lat: String
-    ): RealtimeResponse
-
-    @GET("v2.6/${SunnyWeatherApplication.TOKEN}/{lng},{lat}/daily")
-    suspend fun getDailyWeather(
+    @GET("v2.6/${SunnyWeatherApplication.TOKEN}/{lng},{lat}/weather")
+    suspend fun getWeather(
         @Path("lng") lng: String,
         @Path("lat") lat: String,
-        @Query("dailysteps") dailySteps: Int = 3
-    ): DailyResponse
+        @Query("dailysteps") dailySteps: Int = 3,
+        @Query("hourlysteps") hourlySteps: Int = 24
+    ): WeatherResponse
 }

@@ -8,9 +8,6 @@ object SunnyWeatherNetwork {
 
     suspend fun searchPlaces(query: String) = placeService.searchPlaces(query)
 
-    suspend fun getRealtimeWeather(lng: String, lat: String) =
-        weatherService.getRealtimeWeather(lng, lat)
-
-    suspend fun getDailyWeather(lng: String, lat: String) =
-        weatherService.getDailyWeather(lng, lat)
+    suspend fun getWeather(lng: String, lat: String) =
+        weatherService.getWeather(lng, lat)
 }
