@@ -5,18 +5,20 @@ import com.sunnyweather.android.logic.model.DailyResponse
 import com.sunnyweather.android.logic.model.RealtimeResponse
 import retrofit2.http.GET
 import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface WeatherService {
 
-    @GET("v2.5/${SunnyWeatherApplication.TOKEN}/{lng},{lat}/realtime.json")
+    @GET("v2.6/${SunnyWeatherApplication.TOKEN}/{lng},{lat}/realtime")
     suspend fun getRealtimeWeather(
         @Path("lng") lng: String,
         @Path("lat") lat: String
     ): RealtimeResponse
 
-    @GET("v2.5/${SunnyWeatherApplication.TOKEN}/{lng},{lat}/daily.json")
+    @GET("v2.6/${SunnyWeatherApplication.TOKEN}/{lng},{lat}/daily")
     suspend fun getDailyWeather(
         @Path("lng") lng: String,
-        @Path("lat") lat: String
+        @Path("lat") lat: String,
+        @Query("dailysteps") dailySteps: Int = 3
     ): DailyResponse
 }
